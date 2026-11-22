@@ -6,8 +6,6 @@ enum Token {
     Groter,
     Percentage,
     Dakje,
-
-
     Naam(String),
     Getal(i64),
     Zeg,
@@ -60,7 +58,7 @@ fn main() {
 
         source.push_str(&line);
     }
-
+    let source = source.replace("\r\n", "\n");
     match lex(&source) {
         Ok(tokens) => println!("{tokens:#?}"),
         Err(error) => eprintln!("Lexer error: {error:?}"),
@@ -69,12 +67,11 @@ fn main() {
 
 
 fn is_operator(chars: char) -> bool{
-    matches!(chars, '=' | '!'| '$' | '%' | '^' | '&' | '*' | '(' | ')' | '-' | '+' | '[' | ']' | '{' | '}' | '|' | ';' | ':' | '"' | '\'' | ',' | '<' | '.' | '>'| '?' | '/' )}
+    matches!(chars, '=' | '!'| '$' | '%' | '^' | '&' | '*' | '(' | ')' | '-' | '+' | '[' | ']' | '{' | '}' | '|' | ';' | ':' | '"' | '\'' | ',' | '<' | '.' | '>'| '?' | '/'  | '\n' | '\t')}
 fn lex(source: &str) -> Result<Vec<Token>, LexerError> {
     let mut tokens: Vec<Token> = Vec::new();
     let mut chars = source.chars().peekable();
     let mut regel = 1;
-    let mut kolom = 1;
 
     loop {
         if chars.peek() == None {
@@ -83,13 +80,17 @@ fn lex(source: &str) -> Result<Vec<Token>, LexerError> {
         if let Some(&c) = chars.peek() {
             if c == ' ' {
                 chars.next();
-                kolom += 1;
                 continue
+            }
+            if c == '\n' {
+                chars.next();
+                regel +=1;
+                continue
+
             }
             if c.is_alphabetic() {
                 let mut naam = String::new();
                 let token_regel = regel;
-                let token_kolom = kolom;
                 let mut letter = c;
 
                 loop {
@@ -105,7 +106,6 @@ fn lex(source: &str) -> Result<Vec<Token>, LexerError> {
                             break
                         }
                     }
-                    kolom += 1;
                 }
 
                 let token = match naam.as_str() {
@@ -165,6 +165,10 @@ fn lex(source: &str) -> Result<Vec<Token>, LexerError> {
 
 
             if is_operator(c) {
+                if c == '\n' {
+                    regel += 1
+                }
+                }
                 let token = match c {
                     '=' => Token::Gelijk,
                     '!' => Token::Niet,
@@ -183,6 +187,7 @@ fn lex(source: &str) -> Result<Vec<Token>, LexerError> {
                     ']' => Token::VierkantHaakjeDicht,
                     '<' => Token::Kleiner,
                     '>' => Token::Groter,
+                    '\t' => Token::Inspring,
                     _ => return Err(LexerError::UnexpectedCharacter(c)),
 
 
@@ -191,8 +196,7 @@ fn lex(source: &str) -> Result<Vec<Token>, LexerError> {
             }
 
             chars.next();
-            kolom += 1;
             }
 
         }
-    }
+
