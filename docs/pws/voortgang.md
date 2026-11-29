@@ -1,7 +1,7 @@
 ---
 title: Voortgang N-Lang-PWS
 created: 2026-09-18
-updated: 2026-11-06
+updated: 2026-11-30
 type: status
 status: active
 tags: [pws, status, planning]
@@ -10,7 +10,7 @@ sources: [onderzoekskader.md, besluiten.md, planning.md, ../../README.md]
 
 # Voortgang N-Lang-PWS
 
-- **Momentopname:** 2026-11-06.
+- **Momentopname:** 2026-11-30.
 - **Fase:** taal-/compilerontwerp; Daniël meldt dat de lexerimplementatie is gestart (1 uur gerapporteerd).
 - **Productrichting:** compiler in Rust met twee eigen backends: eigen bytecode voor een eigen Rust-VM, en rechtstreeks gegenereerde WebAssembly voor de browser.
 - **Documentatiestatus:** startplan en structuur ingericht; aanvullende taal-/bytecode-/runtimekeuzes zijn concepten.
@@ -43,6 +43,10 @@ Historie staat in [logboek](../../logboek.md) en [werklog](werklog/README.md).
 Daniël meldde op 2026-10-31 één uur te hebben besteed aan het starten van de lexer; de exacte uitvoerdatum en begin-/eindtijd zijn niet opgegeven. Bij registratie bevatte `src/lexer/lexer.rs` een onvolledige `Token`-enum en `lex`-stub en was het bestand nog niet door Git gevolgd. Sindsdien staat er een losse Cargo-proef in `src/lexer/lexer/`, met een onvoltooide lexer in `src/lexer/lexer/src/main.rs`. De gedeelde compiler, bytecodeformaat, VM, Wasm-generator, browserharnas en geautomatiseerde compilertests zijn nog niet geïmplementeerd. Zie het [sessieverslag](werklog/2026-10-31-onbekend-lexer-start.md).
 
 Op 2026-11-06 is de lexerproef verder aangepast en via [PR #13](https://github.com/geinigegastcoding/N-Lang/pull/13) in `main` gemerged. `cargo test --offline --manifest-path src/lexer/lexer/Cargo.toml` eindigde met exitcode 0, maar voerde nul tests uit en gaf negen compilerwaarschuwingen. Dit bevestigt alleen dat de crate bouwt; correcte tokenisatie is niet getest. De review wees daarnaast op een panic bij getallen buiten `i64`-bereik en op commentaarregels die niet worden overgeslagen; die bevindingen blijven open voor leerlingopvolging. Zie het [PR-sessieverslag](werklog/2026-11-06-2021-lexer-pr.md).
+
+Op 2026-11-22 is een bestaande vervolgbewerking van `src/lexer/lexer/src/main.rs` naar branch `codex/lexer-handoff-2026-11-22` overgedragen. De wijziging probeert CRLF, regeleinden en tabs te verwerken en verwijdert de kolomteller. Er is tijdens de overdracht geen build of test uitgevoerd; lexeruitvoer en randgevallen blijven ongevalideerd. Zie het [handoffverslag](werklog/2026-11-22-2336-lexer-handoff.md).
+
+Op 2026-11-30 is deze handoff tegen actuele `main` gecontroleerd en ingediend als [PR #14](https://github.com/geinigegastcoding/N-Lang/pull/14). `cargo check` slaagde met zeven waarschuwingen; `cargo test` kon niet linken doordat `link.exe` ontbreekt. Er zijn geen tokenisatietests uitgevoerd. De code blijft leerling-WIP en is niet als functioneel gevalideerd. Zie het [validatie- en integratieverslag](werklog/2026-11-30-0034-lexer-integration.md).
 
 ## Eerstvolgende acties voor leerlingen
 
