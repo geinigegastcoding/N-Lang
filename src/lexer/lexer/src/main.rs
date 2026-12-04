@@ -1,5 +1,5 @@
 #[derive(Debug)]
-enum Token {
+enum Tokens {
     Laat,
     Gelijk,
     Kleiner,
@@ -29,10 +29,13 @@ enum Token {
     Slash,
     VierkantHaakjeOpen,
     VierkantHaakjeDicht,
+    AanhalingsTeken,
 
 }
-struct Plaats {
-    regel: usize,
+#[derive(Debug)]
+struct Token {
+    token: Tokens,
+    regels: usize,
 }
 #[derive(Debug)]
 enum LexerError{
@@ -108,18 +111,22 @@ fn lex(source: &str) -> Result<Vec<Token>, LexerError> {
                     }
                 }
 
-                let token = match naam.as_str() {
-                    "als" => Token::Als,
-                    "voor" => Token::Voor,
-                    "laat" => Token::Laat,
-                    "functie" => Token::Functie,
-                    "tot" => Token::Tot,
-                    "einde" => Token::Einde,
-                    "of" => Token::Of,
-                    "zeg" => Token::Zeg,
-                    _ => Token::Naam(naam),
+                let str_token = match naam.as_str() {
+                    "als" => Tokens::Als,
+                    "voor" => Tokens::Voor,
+                    "laat" => Tokens::Laat,
+                    "functie" => Tokens::Functie,
+                    "tot" => Tokens::Tot,
+                    "einde" => Tokens::Einde,
+                    "of" => Tokens::Of,
+                    "zeg" => Tokens::Zeg,
+                    _ => Tokens::Naam(naam),
                 };
-                tokens.push(token);
+                tokens.push(Token {
+                    token: str_token,
+                    regels: regel,
+
+                });
 
                 continue
             }
@@ -130,11 +137,16 @@ fn lex(source: &str) -> Result<Vec<Token>, LexerError> {
                     if chars.peek() == None {
                         if is_getal == true {
                             let getal = getal_string.parse::<i64>().unwrap();
-                            tokens.push(Token::Getal(getal));
+                            tokens.push(Token {
+                                token: Tokens::Getal(getal),
+                                regels: regel,
+                            })
                         }
                         else {
-                            tokens.push(Token::Naam(getal_string));
-
+                            tokens.push(Token {
+                                token: Tokens::Naam(getal_string),
+                                regels: regel,
+                            })
                         }
                         return Ok(tokens);
                     }
@@ -154,11 +166,16 @@ fn lex(source: &str) -> Result<Vec<Token>, LexerError> {
 
                 if is_getal == true {
                     let getal = getal_string.parse::<i64>().unwrap();
-                    tokens.push(Token::Getal(getal));
+                    tokens.push(Token {
+                        token: Tokens::Getal(getal),
+                        regels: regel,
+                    })
                 }
                 else {
-                    tokens.push(Token::Naam(getal_string));
-
+                    tokens.push(Token {
+                        token: Tokens::Naam(getal_string),
+                        regels: regel,
+                    })
                 }
                 continue
             }
@@ -169,30 +186,34 @@ fn lex(source: &str) -> Result<Vec<Token>, LexerError> {
                     regel += 1
                 }
                 }
-                let token = match c {
-                    '=' => Token::Gelijk,
-                    '!' => Token::Niet,
-                    '#' => Token::Comment,
-                    '%' => Token::Percentage,
-                    '^' => Token::Dakje,
-                    '*' => Token::Keer,
-                    '(' => Token::HaakjeOpen,
-                    ')' => Token::HaakjeDicht,
-                    '-' => Token::Min,
+                let op_token = match c {
+                    '=' => Tokens::Gelijk,
+                    '!' => Tokens::Niet,
+                    '#' => Tokens::Comment,
+                    '%' => Tokens::Percentage,
+                    '^' => Tokens::Dakje,
+                    '*' => Tokens::Keer,
+                    '(' => Tokens::HaakjeOpen,
+                    ')' => Tokens::HaakjeDicht,
+                    '-' => Tokens::Min,
                     '_' => return Err(LexerError::UnexpectedCharacter(c)),
-                    '+' => Token::Plus,
-                    ':' => Token::DubbelePunt,
-                    '/' => Token::Slash,
-                    '[' => Token::VierkantHaakjeOpen,
-                    ']' => Token::VierkantHaakjeDicht,
-                    '<' => Token::Kleiner,
-                    '>' => Token::Groter,
-                    '\t' => Token::Inspring,
+                    '+' => Tokens::Plus,
+                    ':' => Tokens::DubbelePunt,
+                    '/' => Tokens::Slash,
+                    '[' => Tokens::VierkantHaakjeOpen,
+                    ']' => Tokens::VierkantHaakjeDicht,
+                    '<' => Tokens::Kleiner,
+                    '>' => Tokens::Groter,
+                    '\t' => Tokens::Inspring,
+                    '"' => Tokens::AanhalingsTeken,
                     _ => return Err(LexerError::UnexpectedCharacter(c)),
 
 
                 };
-                tokens.push(token)
+                tokens.push(Token {
+                    token: op_token,
+                    regels: regel,
+                })
             }
 
             chars.next();
