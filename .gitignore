@@ -1,6 +1,7 @@
 # Uitvoer van het toekomstige Rust-project en de compiler.
 /target/
 /src/lexer/lexer/target/
+/src/parser/target/
 /build/
 /browser/pkg/
 

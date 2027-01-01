@@ -82,7 +82,7 @@ Maak de context en runtimeafspraken zelf, met dezelfde betekenis voor de eigen V
 
 Bewaar bij elk token en elke boomknoop een bronlocatie. Toon bestandsnaam, regel, kolom, het probleem en een gerichte aanwijzing. Bijvoorbeeld als ontwerpeis: `Parameter 'nieuweX' is in deze aanroep twee keer ingevuld.` Stop bij een fout vóór bytecode-uitvoer. De VM moet daarnaast uitvoeringsfouten melden, zoals een ontbrekende eigenschap. Een Rust-panic is geen normale reactie op ongeldige gebruikersinvoer.
 
-De [EBNF](grammatica.ebnf) legt de vorm vast. De betekenisregels hierboven, zoals unieke parameters, getalgrenzen en argumentbinding, worden apart gecontroleerd. De [testmatrix](../../tests/README.md) bevat de benodigde positieve en negatieve gevallen.
+De betekenisregels hierboven, zoals unieke parameters, getalgrenzen en argumentbinding, worden apart gecontroleerd. De [testmatrix](../../tests/README.md) bevat de benodigde positieve en negatieve gevallen.
 
 ## Bespreken vóór uitbreiding
 

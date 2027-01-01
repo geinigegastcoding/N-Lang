@@ -1,7 +1,7 @@
 ---
 title: Besluitenregister N-Lang-PWS
 created: 2026-09-18
-updated: 2026-10-30
+updated: 2027-01-01
 type: decision
 status: active
 tags: [pws, decisions, governance]
@@ -134,3 +134,16 @@ Dit register bevat keuzes met blijvende invloed op onderzoek, product, planning 
 - **Gevolgen:** houd machineconfiguratie lokaal, commit geen IDE-instellingen zonder expliciete teamafspraak en voer voor wijzigingen een portability-scan uit. Begin iedere nieuwe taak na een fast-forward-update van `main`; hervat bestaand werk op dezelfde remote taakbranch vanaf het tweede apparaat en laat maar één clone tegelijk pushen.
 - **Vervolgactie:** beide partners controleren de clone- en branchstappen vanaf hun eigen apparaat en melden eventuele omgevingsafhankelijke commando's.
 - **Vervangt/vervangen door:** het portabilityvoorstel met hetzelfde nummer uit gesloten, niet-gemergede PR #3; hernummerd omdat PWS-D005–D007 inmiddels op `main` staan.
+
+## PWS-D009 — De taal van de lexer is leidend; conceptgrammatica verwijderd
+
+- **Datum:** 2027-01-01
+- **Status:** aangenomen
+- **Eigenaar:** Daniël; vastgelegd door Claude
+- **Context:** `docs/taal/grammatica.ebnf` beschreef een andere taal (`wanneer … dan:`, `wordt`) dan de lexer (`laat`, `functie`, `zeg`).
+- **Besluit:** de syntaxis van Daniëls lexer is leidend. De conceptgrammatica is verwijderd; de leerlingen ontwerpen de rest van de taal zelf. Blokken worden met tabs aangegeven.
+- **Alternatieven:** de lexer aanpassen aan de conceptgrammatica; de grammatica herschrijven.
+- **Onderbouwing/bewijs:** expliciete keuze van Daniël; twee tegenstrijdige beschrijvingen zouden de parser op de verkeerde taal laten bouwen.
+- **Gevolgen:** `docs/taal/syntaxis.md` en `examples/bewegen.nlang` beschrijven nog de oude taal en zijn niet leidend voor de parser. De oude grammatica blijft in de Git-geschiedenis.
+- **Vervolgactie:** besluiten of de twee overgebleven bestanden worden aangepast of verwijderd.
+- **Vervangt/vervangen door:** vervangt de conceptsyntaxis waar die van de lexer afwijkt.

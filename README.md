@@ -75,7 +75,7 @@ N-Lang/
 ├── tests/                 # plaatsen voor eigen tests en referentiebestanden
 ├── examples/              # N-Lang-ontwerpvoorbeelden
 ├── docs/
-│   ├── taal/              # syntaxis, betekenis en conceptgrammatica
+│   ├── taal/              # syntaxis en betekenis
 │   ├── ontwikkeling/      # starten, architectuur en bibliotheken
 │   └── pws/               # onderzoek, planning, bronnen, besluiten en werklog
 ├── browser/               # plaats voor een minimale Wasm-testpagina
