@@ -1,7 +1,7 @@
 ---
 title: Voortgang N-Lang-PWS
 created: 2026-09-18
-updated: 2026-11-30
+updated: 2027-01-01
 type: status
 status: active
 tags: [pws, status, planning]
@@ -10,7 +10,7 @@ sources: [onderzoekskader.md, besluiten.md, planning.md, ../../README.md]
 
 # Voortgang N-Lang-PWS
 
-- **Momentopname:** 2026-11-30.
+- **Momentopname:** 2027-01-01.
 - **Fase:** taal-/compilerontwerp; Daniël meldt dat de lexerimplementatie is gestart (1 uur gerapporteerd).
 - **Productrichting:** compiler in Rust met twee eigen backends: eigen bytecode voor een eigen Rust-VM, en rechtstreeks gegenereerde WebAssembly voor de browser.
 - **Documentatiestatus:** startplan en structuur ingericht; aanvullende taal-/bytecode-/runtimekeuzes zijn concepten.
@@ -48,13 +48,15 @@ Op 2026-11-22 is een bestaande vervolgbewerking van `src/lexer/lexer/src/main.rs
 
 Op 2026-11-30 is deze handoff tegen actuele `main` gecontroleerd en ingediend als [PR #14](https://github.com/geinigegastcoding/N-Lang/pull/14). `cargo check` slaagde met zeven waarschuwingen; `cargo test` kon niet linken doordat `link.exe` ontbreekt. Er zijn geen tokenisatietests uitgevoerd. De code blijft leerling-WIP en is niet als functioneel gevalideerd. Zie het [validatie- en integratieverslag](werklog/2026-11-30-0034-lexer-integration.md).
 
+Op 2027-01-01 is de lexer bruikbaar gemaakt voor de parser: `src/lexer/lexer/` is nu ook een library en de acht tests slagen. De eerder gemelde overflow- en commentaarproblemen zijn opgelost. `src/parser/` bevat alleen een startpunt dat de lexer aanroept; de parser zelf moet nog worden geschreven. Zie het [sessieverslag](werklog/2027-01-01-2150-lexer-library.md).
+
 ## Eerstvolgende acties voor leerlingen
 
 De onvoltooide crate is op 2026-11-01 als commit `9120b0a` gepusht naar branch `codex/publish-lexer-2026-11-01`. [PR #9](https://github.com/geinigegastcoding/N-Lang/pull/9) is op 2026-11-02 gemerged in `main` als `c8fe87b`. De Cargo-build slaagde toen, voerde nul tests uit en gaf zeven compilerwaarschuwingen; zie het [validatieverslag](werklog/2026-11-02-0041-lexer-validation.md). De bijgewerkte code bouwt op 2026-11-06 ook, maar heeft nog steeds geen tokenisatietests.
 
 1. Bespreek de aanvullende syntaxisvoorstellen, het contextschema en de kleinste gedeelde taalset.
 2. Vul schoolrubric, deadline, doelgroep en definitieve hoofd-/deelvragen aan.
-3. Voeg gerichte tests toe aan de bestaande Cargo-crate voor geldige tokens, ongeldige tekens en randgevallen.
+3. Ontwerp samen de AST en schrijf de parser in `src/parser/` voor één toewijzing.
 4. Bouw één toewijzing via de volledige eigen-bytecode-/VM-route.
 5. Laat vroeg een kleine rechtstreeks gegenereerde Wasm-module in een browser draaien.
 6. Ontwerp de gedeelde waarde-/objectafspraken en breid beide backends uit tot het voorbeeld.

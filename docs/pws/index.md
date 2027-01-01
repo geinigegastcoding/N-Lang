@@ -1,7 +1,7 @@
 ---
 title: Index PWS-dossier N-Lang
 created: 2026-09-18
-updated: 2026-11-30
+updated: 2027-01-01
 type: system
 status: active
 tags: [pws, index, navigation]
@@ -10,7 +10,7 @@ sources: []
 
 # Index PWS-dossier N-Lang
 
-> Canonieke navigatie voor het lokale N-Lang-PWS-dossier. Laatst inhoudelijk bijgewerkt: 2026-11-30.
+> Canonieke navigatie voor het lokale N-Lang-PWS-dossier. Laatst inhoudelijk bijgewerkt: 2027-01-01.
 
 ## Systeem
 
@@ -49,6 +49,7 @@ sources: []
 - [Lexerupdates voorbereiden voor PR en merge](werklog/2026-11-06-2021-lexer-pr.md) — PR #13 is gemerged; twee reviewbevindingen blijven open voor leerlingopvolging.
 - [Lexer-WIP overdragen](werklog/2026-11-22-2336-lexer-handoff.md) — vervolgbewerking op een nieuwe branch vanaf `main` gepubliceerd; tokenisatie blijft ongevalideerd.
 - [Lexer-handoff controleren en indienen](werklog/2026-11-30-0034-lexer-integration.md) — `cargo check` slaagt; `cargo test` geblokkeerd door ontbrekende MSVC-linker; PR #14 legt de onvoltooide WIP vast.
+- [Lexer als library voor de parser](werklog/2027-01-01-2150-lexer-library.md) — acht lexertests slagen; de parsercrate roept de lexer aan.
 
 ## Vastleggen en bewaren
 
@@ -66,7 +67,7 @@ sources: []
 ## Technische opzet
 
 - [Documentatie-ingang](../README.md).
-- [Taalontwerp](../taal/README.md), [syntaxis en betekenis](../taal/syntaxis.md), [conceptgrammatica](../taal/grammatica.ebnf).
+- [Taalontwerp](../taal/README.md), [syntaxis en betekenis](../taal/syntaxis.md).
 - [Beginnen met Rust](../ontwikkeling/aan-de-slag.md), [architectuur](../ontwikkeling/architectuur.md) en [bibliotheken](../ontwikkeling/bibliotheken.md).
 - [Eigen bytecode en VM](../ontwikkeling/bytecode-en-vm.md) en [rechtstreekse Wasm-backend](../ontwikkeling/webassembly.md).
 - [Rust-modulekaart](../../src/README.md), [testplan](../../tests/README.md), [taalvoorbeeld](../../examples/README.md) en [browserproef](../../browser/README.md).

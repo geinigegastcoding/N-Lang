@@ -1,7 +1,7 @@
 ---
 title: Werklog N-Lang-PWS
 created: 2026-09-18
-updated: 2026-11-30
+updated: 2027-01-01
 type: system
 status: active
 tags: [pws, worklog, process]
@@ -100,5 +100,6 @@ sources: []
 - [2026-11-06 20:21 — Lexerupdates voorbereiden voor PR en merge](2026-11-06-2021-lexer-pr.md).
 - [2026-11-22 23:36 — Lexer-WIP overdragen](2026-11-22-2336-lexer-handoff.md).
 - [2026-11-30 00:34 — Lexer-handoff controleren en indienen](2026-11-30-0034-lexer-integration.md).
+- [2027-01-01 21:50 — Lexer als library voor de parser](2027-01-01-2150-lexer-library.md).
 
 Dit is alleen navigatie. Tijdtotalen en uitgevoerde activiteiten staan in [het officiële logboek](../../../logboek.md). Tussenstanden in eerdere sessies kunnen door latere gebruikersverduidelijkingen zijn achterhaald.
